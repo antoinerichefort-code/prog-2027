@@ -1,1 +1,405 @@
-{"updated":"","activities":[]}
+{
+ "updated": "2026-12-06T11:57+00:00",
+ "activities": [
+  {
+   "id": 20512680404,
+   "date": "2026-10-09",
+   "type": "Workout",
+   "name": "Morning Workout",
+   "km": 0.0,
+   "time": 2290,
+   "pace": 0,
+   "hr": 141.6
+  },
+  {
+   "id": 20524158898,
+   "date": "2026-10-10",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 8.92,
+   "time": 2602,
+   "pace": 292,
+   "hr": 167.0
+  },
+  {
+   "id": 20537785896,
+   "date": "2026-10-11",
+   "type": "Run",
+   "name": "Morning Run",
+   "km": 10.07,
+   "time": 2885,
+   "pace": 286,
+   "hr": 160.1
+  },
+  {
+   "id": 20550918137,
+   "date": "2026-10-12",
+   "type": "Run",
+   "name": "Morning Run",
+   "km": 8.01,
+   "time": 2697,
+   "pace": 337,
+   "hr": 142.8
+  },
+  {
+   "id": 20577881709,
+   "date": "2026-10-13",
+   "type": "WeightTraining",
+   "name": "Afternoon Weight Training",
+   "km": 0.0,
+   "time": 2581,
+   "pace": 0,
+   "hr": 93.8
+  },
+  {
+   "id": 20578488251,
+   "date": "2026-10-14",
+   "type": "Run",
+   "name": "Morning Run",
+   "km": 10.01,
+   "time": 2911,
+   "pace": 291,
+   "hr": 166.0
+  },
+  {
+   "id": 20608477091,
+   "date": "2026-10-16",
+   "type": "WeightTraining",
+   "name": "Afternoon Weight Training",
+   "km": 0.0,
+   "time": 2633,
+   "pace": 0,
+   "hr": 94.2
+  },
+  {
+   "id": 20643553410,
+   "date": "2026-10-19",
+   "type": "Run",
+   "name": "Morning Run",
+   "km": 10.04,
+   "time": 3376,
+   "pace": 336,
+   "hr": 147.6
+  },
+  {
+   "id": 20657702500,
+   "date": "2026-10-20",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 7.44,
+   "time": 2042,
+   "pace": 274,
+   "hr": 166.4
+  },
+  {
+   "id": 20657860372,
+   "date": "2026-10-20",
+   "type": "Workout",
+   "name": "Entraînement le midi",
+   "km": 0.0,
+   "time": 819,
+   "pace": 0,
+   "hr": 163.8
+  },
+  {
+   "id": 20675284609,
+   "date": "2026-10-21",
+   "type": "Workout",
+   "name": "Entraînement dans l'après-midi",
+   "km": 0.0,
+   "time": 2821,
+   "pace": 0,
+   "hr": 156.9
+  },
+  {
+   "id": 20687921528,
+   "date": "2026-10-22",
+   "type": "WeightTraining",
+   "name": "Entraînement aux poids dans l'après-midi",
+   "km": 0.0,
+   "time": 3098,
+   "pace": 0,
+   "hr": 86.1
+  },
+  {
+   "id": 20722717976,
+   "date": "2026-10-25",
+   "type": "VirtualRide",
+   "name": "24:45 BikeErg",
+   "km": 10.65,
+   "time": 1486,
+   "pace": 140,
+   "hr": 135.6
+  },
+  {
+   "id": 20722721939,
+   "date": "2026-10-25",
+   "type": "Ride",
+   "name": "Sortie vélo le matin",
+   "km": 0.0,
+   "time": 1482,
+   "pace": 0,
+   "hr": 137.1
+  },
+  {
+   "id": 20735145786,
+   "date": "2026-10-26",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 7.51,
+   "time": 2545,
+   "pace": 339,
+   "hr": 149.7
+  },
+  {
+   "id": 20752097038,
+   "date": "2026-10-27",
+   "type": "Run",
+   "name": "Course à pied dans l'après-midi",
+   "km": 7.42,
+   "time": 2191,
+   "pace": 295,
+   "hr": 159.8
+  },
+  {
+   "id": 20776243816,
+   "date": "2026-10-29",
+   "type": "WeightTraining",
+   "name": "Entraînement aux poids le matin",
+   "km": 0.0,
+   "time": 4752,
+   "pace": 0,
+   "hr": 87.7
+  },
+  {
+   "id": 20783966239,
+   "date": "2026-10-29",
+   "type": "Run",
+   "name": "Course à pied dans l'après-midi",
+   "km": 8.22,
+   "time": 2743,
+   "pace": 334,
+   "hr": 149.4
+  },
+  {
+   "id": 20791452032,
+   "date": "2026-10-30",
+   "type": "WeightTraining",
+   "name": "Entraînement aux poids dans l'après-midi",
+   "km": 0.0,
+   "time": 2896,
+   "pace": 0,
+   "hr": 105.2
+  },
+  {
+   "id": 20819306311,
+   "date": "2026-11-01",
+   "type": "Run",
+   "name": "Course à pied dans l'après-midi",
+   "km": 11.15,
+   "time": 3286,
+   "pace": 295,
+   "hr": 161.4
+  },
+  {
+   "id": 20826659703,
+   "date": "2026-11-02",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 7.15,
+   "time": 2402,
+   "pace": 336,
+   "hr": 145.8
+  },
+  {
+   "id": 20840422085,
+   "date": "2026-11-03",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 13.16,
+   "time": 3667,
+   "pace": 279,
+   "hr": 164.3
+  },
+  {
+   "id": 20871699183,
+   "date": "2026-11-05",
+   "type": "Run",
+   "name": "Course à pied dans l'après-midi",
+   "km": 12.12,
+   "time": 3607,
+   "pace": 298,
+   "hr": 158.0
+  },
+  {
+   "id": 20881412979,
+   "date": "2026-11-06",
+   "type": "WeightTraining",
+   "name": "Entraînement aux poids le midi",
+   "km": 0.0,
+   "time": 2808,
+   "pace": 0,
+   "hr": 112.5
+  },
+  {
+   "id": 20892093110,
+   "date": "2026-11-07",
+   "type": "Run",
+   "name": "HYROX",
+   "km": 10.15,
+   "time": 2920,
+   "pace": 288,
+   "hr": 161.8
+  },
+  {
+   "id": 20917992815,
+   "date": "2026-11-09",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 9.56,
+   "time": 3300,
+   "pace": 345,
+   "hr": 148.8
+  },
+  {
+   "id": 20931000656,
+   "date": "2026-11-10",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 12.05,
+   "time": 3323,
+   "pace": 276,
+   "hr": 162.2
+  },
+  {
+   "id": 20934857865,
+   "date": "2026-11-10",
+   "type": "WeightTraining",
+   "name": "Entraînement aux poids dans l'après-midi",
+   "km": 0.0,
+   "time": 2177,
+   "pace": 0,
+   "hr": 87.9
+  },
+  {
+   "id": 20962069631,
+   "date": "2026-11-12",
+   "type": "Run",
+   "name": "Course à pied dans l'après-midi",
+   "km": 10.02,
+   "time": 3344,
+   "pace": 334,
+   "hr": 147.6
+  },
+  {
+   "id": 20982432029,
+   "date": "2026-11-14",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 5.28,
+   "time": 1652,
+   "pace": 313,
+   "hr": 161.9
+  },
+  {
+   "id": 21006570568,
+   "date": "2026-11-16",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 10.01,
+   "time": 3358,
+   "pace": 336,
+   "hr": 152.1
+  },
+  {
+   "id": 21092606491,
+   "date": "2026-11-23",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 10.01,
+   "time": 3457,
+   "pace": 345,
+   "hr": 152.3
+  },
+  {
+   "id": 21105527817,
+   "date": "2026-11-24",
+   "type": "WeightTraining",
+   "name": "Entraînement aux poids le midi",
+   "km": 0.0,
+   "time": 2262,
+   "pace": 0,
+   "hr": 86.9
+  },
+  {
+   "id": 21117720314,
+   "date": "2026-11-25",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 7.05,
+   "time": 2694,
+   "pace": 382,
+   "hr": 142.9
+  },
+  {
+   "id": 21132290057,
+   "date": "2026-11-26",
+   "type": "WeightTraining",
+   "name": "Entraînement aux poids dans l'après-midi",
+   "km": 0.0,
+   "time": 2097,
+   "pace": 0,
+   "hr": 99.8
+  },
+  {
+   "id": 21151289732,
+   "date": "2026-11-28",
+   "type": "Workout",
+   "name": "Entraînement le matin",
+   "km": 0.0,
+   "time": 3270,
+   "pace": 0,
+   "hr": 156.7
+  },
+  {
+   "id": 21190199424,
+   "date": "2026-12-01",
+   "type": "Run",
+   "name": "Course à pied dans l'après-midi",
+   "km": 8.21,
+   "time": 2627,
+   "pace": 320,
+   "hr": 157.3
+  },
+  {
+   "id": 21212452799,
+   "date": "2026-12-03",
+   "type": "WeightTraining",
+   "name": "Entraînement aux poids le midi",
+   "km": 0.0,
+   "time": 2840,
+   "pace": 0,
+   "hr": 89.7
+  },
+  {
+   "id": 21215343702,
+   "date": "2026-12-03",
+   "type": "Run",
+   "name": "Course à pied dans l'après-midi",
+   "km": 11.01,
+   "time": 3147,
+   "pace": 286,
+   "hr": 162.8
+  },
+  {
+   "id": 21248278966,
+   "date": "2026-12-06",
+   "type": "Run",
+   "name": "Course à pied le matin",
+   "km": 15.51,
+   "time": 5215,
+   "pace": 336,
+   "hr": 153.3
+  }
+ ]
+}
