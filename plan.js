@@ -78,7 +78,7 @@ window.PLAN_DATA={
   },
   {
    "start": "2026-12-14",
-   "label": "Allègement (~25 km)",
+   "label": "Allègement en intensité (~32 km)",
    "days": [
     {
      "t": "Salle · cardio doux",
@@ -93,8 +93,8 @@ window.PLAN_DATA={
      "d": "30' Z2 puis 15' Z3 à {AM}"
     },
     {
-     "t": "Jambes R (léger)",
-     "d": "Step-up, split squat tempo, pont fessier 1 jambe, tibial. Rien de lourd"
+     "t": "Footing facile + jambes légères",
+     "d": "35' Z2 (RPE 4-5). Puis jambes légères : step-up, split squat tempo, pont fessier 1 jambe, tibial. Rien de lourd"
     },
     {
      "t": "Minimum du jour",
@@ -106,7 +106,7 @@ window.PLAN_DATA={
     },
     {
      "t": "Sortie longue",
-     "d": "1 h Z2"
+     "d": "1 h 15 Z2"
     }
    ]
   },
@@ -316,7 +316,7 @@ window.PLAN_DATA={
   },
   {
    "start": "2027-02-01",
-   "label": "Décharge + Double Pro",
+   "label": "Affûtage Double Pro (~30 km dont la course)",
    "days": [
     {
      "t": "Salle · cardio doux",
@@ -327,24 +327,24 @@ window.PLAN_DATA={
      "d": "15' Z2 · 6 × 1' à {A10} · récup 1' · 10' Z2. Jambes léger : 3 × 8/8 back rack lunges + 3 × 6 Nordic"
     },
     {
-     "t": "Haut du corps léger",
-     "d": "3 × 8 développé haltères, 3 × 8 tractions, 3 × 12 face pull"
+     "t": "Footing facile + haut du corps léger",
+     "d": "30' Z2 facile. Puis 3 × 8 développé haltères, 3 × 8 tractions, 3 × 12 face pull"
     },
     {
      "t": "Rappel Double",
      "d": "15' Z2 · 3 × (400 m à 4'00 + 1 station courte en relais). Rien à fond"
     },
     {
-     "t": "Off",
-     "d": "15' d'activation + 3 accélérations si besoin"
+     "t": "Activation",
+     "d": "15' d'activation + 3 accélérations. Hydratation, sommeil, pas de nouveauté"
     },
     {
      "t": "DOUBLE PRO · objectif 56'",
      "d": "Toulouse. C'est le dernier HYROX de la saison"
     },
     {
-     "t": "Off",
-     "d": "Ou 30' de vélo léger"
+     "t": "Footing très facile",
+     "d": "30-40' Z2, jambes légères. Récupération active après la course"
     }
    ]
   },
