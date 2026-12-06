@@ -107,6 +107,72 @@ function bestStreak(){
 function weekCount(mon){ let n=0,ok=0; for(let i=0;i<7;i++){ const k=shift(mon,i); if(PLAN[k]){ n++; if(isDone(k)) ok++; } } return {n,ok}; }
 
 // ---------- en-tête ----------
+
+// ---------- extras : prévu/réel, bilans, rappels ----------
+const RUNT=["Run","TrailRun","VirtualRun"];
+function runsOf(k){ return stravaOf(k).filter(a=>RUNT.indexOf(a.type)>=0); }
+function kmOf(k){ return runsOf(k).reduce((s,a)=>s+a.km,0); }
+function planKm(k){
+  const p=PLAN[k]; if(!p||!/Sortie|Footing|Récup|Run |Trail/i.test(p.t)||/VMA|Seuil|Tempo|Fartlek|Côtes|SIMU|BACKYARD/i.test(p.t)) return null;
+  const f=(p.d||"").split(/\. |\n/)[0]; let m=null, r;
+  if((r=f.match(/(\d+)\s*h\s*(\d+)?/))) m=+r[1]*60+(+r[2]||0); else if((r=f.match(/(\d+)\s*['’]/))) m=+r[1];
+  return m? m*60/centers().EF : null;
+}
+function weekStats(mon){
+  let km=0,plan=0,act=0,n=0,hrS=0,hrN=0;
+  for(let i=0;i<7;i++){ const k=shift(mon,i); const q=planKm(k); if(q) plan+=q; if(PLAN[k]) n++; if(stravaOf(k).length||(DAYS[k]&&DAYS[k].done)) act++;
+    runsOf(k).forEach(a=>{ km+=a.km; if(a.hr&&a.pace>270){ hrS+=a.hr; hrN++; } }); }
+  const wk=WEEKS.find(x=>x.start===mon), m=wk&&wk.label.match(/~\s*(\d+)\s*km/); if(m) plan=+m[1];
+  return {km,plan,act,n,hr:hrN?hrS/hrN:0};
+}
+function weekCard(mon){
+  const w=weekStats(mon); const box=el("div",{class:"card"},el("b",{text:"Bilan de la semaine"}));
+  const d=w.km-w.plan; const grid=el("div",{class:"stats"});
+  function st(v,l,c){ return el("div",{class:"stat"+(c?" "+c:"")},el("b",{text:v}),el("span",{text:l})); }
+  grid.append(st(w.km.toFixed(1)+" km","courus"), st(w.plan?("≈"+Math.round(w.plan)+" km"):"—","prévus"), st(w.act+"/"+w.n,"jours actifs"), st(w.hr?Math.round(w.hr)+" bpm":"—","FC endurance"));
+  box.append(grid);
+  if(w.plan>10 && d>w.plan*0.2) box.append(el("p",{class:"msg back-mid",text:"Tu es au-dessus du volume prévu : garde les séances faciles vraiment faciles."}));
+  return box;
+}
+function ehCard(){
+  const pts=[]; Object.keys(STRAVA).sort().forEach(k=>runsOf(k).forEach(a=>{ if(a.hr>=140&&a.hr<=160&&a.km>=5&&a.pace>0) pts.push({k:k,v:3600/a.pace,pace:a.pace,hr:a.hr}); }));
+  const box=el("div",{class:"card"},el("b",{text:"Allure en endurance (FC 140-160)"}));
+  if(pts.length<3){ box.append(el("p",{class:"small",text:"Pas encore assez de sorties de 5 km+ en endurance : il en faut au moins 3."})); return box; }
+  const v=pts.map(p=>p.v); const mx=Math.ceil(Math.max.apply(null,v)+1);
+  box.append(spark(v,mx,"#2f6fdb"));
+  const f=pts[0],l=pts[pts.length-1]; const dd=f.pace-l.pace;
+  box.append(el("p",{class:"small",text:"Dernière : "+fmtPace(l.pace)+" à "+Math.round(l.hr)+" bpm · première : "+fmtPace(f.pace)+" à "+Math.round(f.hr)+" bpm"+(Math.abs(dd)>=3?(dd>0?" · "+Math.round(dd)+" s/km plus vite":" · "+Math.round(-dd)+" s/km plus lent"):"")}));
+  return box;
+}
+function goalsCard(){
+  const box=el("div",{class:"card"},el("b",{text:"Mes objectifs"}));
+  const info={"Double Pro":"Objectif 56' · jouer sur la régularité des stations","Semi St-Sébastien":"1h23 = environ 3'56/km","Backyard":"6,7 km par heure · allure facile, tenir le plus de tours"};
+  const total=daysUntil(LAST)+ (Math.round((utcDate(isoLocal(new Date())).getTime()-utcDate(FIRST).getTime())/86400000));
+  GOALS.forEach(g=>{
+    const d=daysUntil(g.date); const pct=Math.max(0,Math.min(100,Math.round((1-d/Math.max(1,Math.round((utcDate(g.date)-utcDate(FIRST))/86400000)))*100)));
+    box.append(el("div",{style:"margin-top:12px"},el("div",{class:"row between"},el("b",{text:g.label}),el("span",{class:"small",text:d>0?"J-"+d+" · "+Math.ceil(d/7)+" sem.":"Passé"})),
+      el("div",{class:"bar"},el("i",{style:"width:"+pct+"%;background:"+g.color})), el("div",{class:"small",text:info[g.label]||""})));
+  });
+  return box;
+}
+function fmtPace(s){ return Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0")+"/km"; }
+
+// rappels calendrier (.ics)
+function icsEscape(t){ return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
+function makeICS(hhmm,days){
+  const [H,M]=hhmm.split(":").map(Number); const out=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Prog 2027//FR","CALSCALE:GREGORIAN"];
+  let k=isoLocal(new Date());
+  for(let i=0;i<days;i++,k=shift(k,1)){ const p=PLAN[k]; if(!p) continue;
+    const ds=k.replace(/-/g,"")+"T"+pad(H)+pad(M)+"00";
+    out.push("BEGIN:VEVENT","UID:prog27-"+k+"@prog2027","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+ds,"DURATION:PT30M","SUMMARY:"+icsEscape("🏃 "+p.t),
+      "DESCRIPTION:"+icsEscape(xp(p.d)),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEscape(p.t),"TRIGGER:PT0M","END:VALARM","END:VEVENT"); }
+  out.push("END:VCALENDAR"); return out.join("\r\n");
+}
+function downloadICS(){
+  const t=lsGet("prog27-remind","07:30"); const blob=new Blob([makeICS(t,60)],{type:"text/calendar"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="prog2027-rappels.ics"; document.body.append(a); a.click(); setTimeout(()=>a.remove(),500);
+}
+
 function renderChips(){
   const box=$("#chips"); clear(box);
   GOALS.forEach(g=>{ const d=daysUntil(g.date); box.append(el("div",{class:"chip",style:"border-left:3px solid "+g.color},g.label,el("b",{text:d>0?"J-"+d:(d===0?"Aujourd'hui":"Fait")}))); });
@@ -139,12 +205,20 @@ function renderToday(){
   const sa=stravaOf(CUR);
   if(sa.length){
     const sc=el("div",{class:"card"},el("b",{text:"Fait sur Strava ✓"}));
+    const pk=planKm(CUR), rk=kmOf(CUR);
+    if(pk&&rk){ const dd=rk-pk; sc.append(el("p",{class:"msg "+(Math.abs(dd)<=pk*0.15?"back-ok":"back-mid"),text:"Prévu ≈"+pk.toFixed(1)+" km · fait "+rk.toFixed(1)+" km ("+(dd>=0?"+":"")+dd.toFixed(1)+" km)"})); }
     sa.forEach(a=>{ const bits=[a.type]; if(a.km) bits.push(a.km.toFixed(2)+" km"); bits.push(fmtDur(a.time)); if(a.type==="Run"&&a.pace) bits.push(fmtPace(a.pace)); if(a.hr) bits.push(Math.round(a.hr)+" bpm");
       sc.append(el("p",{class:"detail",text:a.name+" · "+bits.join(" · ")})); });
     card.append(sc);
   }
-  const done=el("button",{class:"bigdone"+(v.done?" on":""),onclick:()=>{ saveDay(CUR,{done:!isDone(CUR)}); renderToday(); }},v.done?"✓ Séance faite":"Marquer comme faite");
+  const done=el("button",{class:"bigdone"+(isDone(CUR)?" on":""),onclick:()=>{ saveDay(CUR,{done:!isDone(CUR)}); renderToday(); }},isDone(CUR)?"✓ Séance faite":"Marquer comme faite");
   card.append(done);
+  if(CUR===isoLocal(new Date()) && !isDone(CUR) && !isLight(p)){
+    const fb=el("div",{class:"fallback",hidden:true},el("p",{class:"detail",text:"Pas de panique. Le but : ne pas casser la chaîne.\n10-15' de marche, mobilité hanches ou gainage. C'est validé."}),
+      el("button",{onclick:()=>{ saveDay(CUR,{done:true,minimum:true,note:(entry(CUR).note||"")+" [minimum du jour]"}); renderToday(); }},"Je fais le minimum ✓"));
+    card.append(el("button",{class:"ghost",style:"margin-top:8px;width:100%",onclick:()=>{ fb.hidden=!fb.hidden; }},"Pas le temps / fatigué"),fb);
+  }
+  if(CUR===isoLocal(new Date()) && !isDone(CUR) && new Date().getHours()>=18) card.append(el("p",{class:"msg back-mid",text:"Il est tard : une séance minimum vaut mieux que rien."}));
   root.append(card);
 
   // suivi du jour
@@ -194,6 +268,7 @@ function renderWeek(){
   root.append(el("div",{class:"card"},
     el("div",{class:"row between"},el("b",{text:w.label}),el("span",{class:"small",text:wc.ok+" / "+wc.n})),
     el("div",{class:"bar"},el("i",{style:"width:"+Math.round(wc.ok/wc.n*100)+"%"}))));
+  root.append(weekCard(w.start));
   const today=isoLocal(new Date());
   w.days.forEach((d,i)=>{
     const k=shift(w.start,i);
@@ -220,19 +295,20 @@ function spark(values,max,color){
 }
 function renderTrack(){
   const root=$("#v-track"); clear(root);
-  const keys=Object.keys(DAYS).filter(k=>{ const v=DAYS[k]; return v.done||v.rpe||v.feel||v.back===0||v.back||v.note; }).sort();
+  const keys=Array.from(new Set(Object.keys(DAYS).concat(Object.keys(STRAVA)))).filter(k=>{ const v=DAYS[k]||{}; return v.done||v.rpe||v.feel||v.back===0||v.back||v.note||stravaOf(k).length; }).sort();
   const dones=keys.filter(isDone);
   root.append(el("div",{class:"stats"},
     el("div",{class:"stat"},el("b",{text:streak()}),el("span",{text:"jours d'affilée"})),
     el("div",{class:"stat"},el("b",{text:bestStreak()}),el("span",{text:"meilleure série"})),
     el("div",{class:"stat"},el("b",{text:dones.length}),el("span",{text:"séances faites"}))));
+  root.append(weekCard(mondayOf(isoLocal(new Date()))), ehCard(), goalsCard());
   // régularité 4 dernières semaines
   const todayMon=mondayOf(isoLocal(new Date())); let tot=0,ok=0;
   for(let i=0;i<4;i++){ const c=weekCount(shift(todayMon,-7*i)); tot+=c.n; ok+=c.ok; }
   root.append(el("h2",{text:"Régularité · 4 dernières semaines"}),
     el("div",{class:"card"},el("div",{class:"row between"},el("b",{text:tot?Math.round(ok/tot*100)+" %":"—"}),el("span",{class:"small",text:ok+" jours sur "+tot})),el("div",{class:"bar"},el("i",{style:"width:"+(tot?Math.round(ok/tot*100):0)+"%"}))));
   const last=keys.slice(-20);
-  const rp=last.filter(k=>DAYS[k].rpe), bk=last.filter(k=>DAYS[k].back===0||DAYS[k].back);
+  const rp=last.filter(k=>DAYS[k]&&DAYS[k].rpe), bk=last.filter(k=>DAYS[k]&&(DAYS[k].back===0||DAYS[k].back));
   root.append(el("h2",{text:"Tendances · 20 derniers jours"}),
     el("div",{class:"grid2"},
       el("div",{class:"card"},el("div",{class:"small",text:"Effort (RPE)"}),spark(rp.map(k=>DAYS[k].rpe),10,"#2f6fdb")),
@@ -241,10 +317,10 @@ function renderTrack(){
   const list=el("div",{class:"card"});
   if(!keys.length) list.append(el("p",{class:"small",text:"Rien d'enregistré pour l'instant. Coche ta première séance dans « Aujourd'hui »."}));
   keys.slice().reverse().slice(0,60).forEach(k=>{
-    const v=DAYS[k], p=PLAN[k];
-    const bits=[]; if(v.rpe) bits.push("RPE "+v.rpe); if(v.feel) bits.push(v.feel); if(v.back===0||v.back) bits.push("dos "+v.back+"/10");
+    const v=DAYS[k]||{}, p=PLAN[k], sa=stravaOf(k);
+    const bits=[]; sa.forEach(a=>bits.push("Strava : "+(a.km?a.km.toFixed(1)+" km":a.type))); if(v.rpe) bits.push("RPE "+v.rpe); if(v.feel) bits.push(v.feel); if(v.back===0||v.back) bits.push("dos "+v.back+"/10");
     list.append(el("div",{class:"log"},
-      el("b",{text:(v.done?"✓ ":"")+fmtDay(k,{weekday:"short",day:"numeric",month:"short"})+(p?" · "+p.t:"")}),
+      el("b",{text:((v.done||sa.length)?"✓ ":"")+fmtDay(k,{weekday:"short",day:"numeric",month:"short"})+(p?" · "+p.t:"")}),
       bits.length?el("div",{class:"small",text:bits.join(" · ")}):null,
       v.note?el("div",{text:v.note}):null));
   });
@@ -263,6 +339,12 @@ function renderSettings(){
   });
   root.append(el("h2",{text:"Mes références"}),f,el("h2",{text:"Mes allures"}));
   const z=el("div",{class:"card",id:"zones"}); root.append(z); renderZones();
+  const ti=el("input",{type:"time"}); ti.value=lsGet("prog27-remind","07:30"); ti.addEventListener("change",()=>lsSet("prog27-remind",ti.value||"07:30"));
+  root.append(el("h2",{text:"Rappels quotidiens"}),
+    el("div",{class:"card"},
+      el("p",{class:"small",text:"Ajoute à ton calendrier iPhone un rappel chaque jour (60 jours) avec la séance du jour. Les alertes sonnent même quand l'app est fermée."}),
+      el("div",{class:"field",style:"margin-top:0"},el("label",null,el("span",{text:"Heure du rappel"})),ti),
+      el("button",{style:"margin-top:10px;width:100%",onclick:downloadICS},"Ajouter les rappels au calendrier")));
   root.append(el("h2",{text:"Sauvegarde"}),
     el("div",{class:"card"},
       el("p",{class:"small",text:"Tes données restent sur cet appareil. Exporte-les de temps en temps, ou pour changer de téléphone."}),
