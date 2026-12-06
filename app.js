@@ -78,7 +78,19 @@ let WEEK=mondayOf(CUR);
 let VIEW="today";
 
 function entry(k){ return DAYS[k]||{}; }
-function isDone(k){ return !!(DAYS[k]&&DAYS[k].done); }
+let STRAVA={};
+function stravaOf(k){ return STRAVA[k]||[]; }
+function isDone(k){ return !!(DAYS[k]&&DAYS[k].done) || stravaOf(k).length>0; }
+function fmtPace(s){ if(!s) return ""; const m=Math.floor(s/60), r=Math.round(s%60); return m+":"+String(r).padStart(2,"0")+"/km"; }
+function fmtDur(s){ const h=Math.floor(s/3600), m=Math.floor(s%3600/60); return h?h+"h"+String(m).padStart(2,"0"):m+" min"; }
+function loadStrava(){
+  fetch("strava.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!j.activities) return;
+    const m={}; j.activities.forEach(a=>{ (m[a.date]=m[a.date]||[]).push(a); });
+    STRAVA=m; STRAVA_AT=j.updated||""; renderChips(); if(VIEW) show(VIEW);
+  }).catch(()=>{});
+}
+let STRAVA_AT="";
 function backLabel(v){ return v>=5?["Rouge : plus de charge sur le dos, et consulte.","back-bad"]:v>=3?["Orange : garde la même charge, n'en ajoute pas.","back-mid"]:["Vert : tout va bien.","back-ok"]; }
 
 function streak(){
@@ -124,6 +136,13 @@ function renderToday(){
     if(EVENTS[CUR]) card.append(el("span",{class:"badge ev",text:"🏁 "+EVENTS[CUR]}));
     card.append(el("h3",{text:p.t}), el("p",{class:"detail",text:xp(p.d)}));
   } else card.append(el("p",{class:"small",text:"Pas de séance prévue ce jour-là."}));
+  const sa=stravaOf(CUR);
+  if(sa.length){
+    const sc=el("div",{class:"card"},el("b",{text:"Fait sur Strava ✓"}));
+    sa.forEach(a=>{ const bits=[a.type]; if(a.km) bits.push(a.km.toFixed(2)+" km"); bits.push(fmtDur(a.time)); if(a.type==="Run"&&a.pace) bits.push(fmtPace(a.pace)); if(a.hr) bits.push(Math.round(a.hr)+" bpm");
+      sc.append(el("p",{class:"detail",text:a.name+" · "+bits.join(" · ")})); });
+    card.append(sc);
+  }
   const done=el("button",{class:"bigdone"+(v.done?" on":""),onclick:()=>{ saveDay(CUR,{done:!isDone(CUR)}); renderToday(); }},v.done?"✓ Séance faite":"Marquer comme faite");
   card.append(done);
   root.append(card);
@@ -288,7 +307,7 @@ function show(v){
   window.scrollTo(0,0);
 }
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.view==="week") WEEK=mondayOf(CUR); show(b.dataset.view); }));
-renderChips(); show("today");
+renderChips(); show("today"); loadStrava();
 
 if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 })();
