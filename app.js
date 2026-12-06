@@ -13,9 +13,9 @@ const BASE={EF:305,AM:250,AS:235,A10:218,VMA:200};
 const DEF={t5:"",t10:"",sv1:158,sv2:170,rm5:"",pds:80,over:{}};
 const FEELS=["Très lourd","Lourd","Normal","Bien","Excellent"];
 const GOALS=[
-  {label:"Double Pro",date:"2027-02-06",color:"#e08a1e"},
-  {label:"Semi St-Sébastien",date:"2027-04-04",color:"#d64545"},
-  {label:"Backyard",date:"2027-05-08",color:"#2f9e63"}
+  {label:"Double Pro",date:"2027-02-06",color:"#C2410C"},
+  {label:"Semi St-Sébastien",date:"2027-04-04",color:"#B4586B"},
+  {label:"Backyard",date:"2027-05-08",color:"#4F8A62"}
 ];
 
 // ---------- stockage ----------
@@ -67,6 +67,18 @@ function el(tag,attrs){
   });
   for(let i=2;i<arguments.length;i++){ const c=arguments[i]; if(c==null||c===false) continue; e.append(c.nodeType?c:document.createTextNode(c)); }
   return e;
+}
+// icônes dessinées (SVG, même trait partout)
+const ICONS={
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  prev:'<path d="M14.5 6l-6 6 6 6"/>',
+  next:'<path d="M9.5 6l6 6-6 6"/>',
+  flag:'<path d="M6 21V4M6 5h11l-2 4 2 4H6"/>'
+};
+function ico(name){
+  const s=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("class","ico"); s.setAttribute("aria-hidden","true");
+  s.innerHTML=ICONS[name]; return s;
 }
 const $=s=>document.querySelector(s);
 function clear(n){ while(n.firstChild) n.removeChild(n.firstChild); }
@@ -139,7 +151,7 @@ function ehCard(){
   const box=el("div",{class:"card"},el("b",{text:"Allure en endurance (FC 140-160)"}));
   if(pts.length<3){ box.append(el("p",{class:"small",text:"Pas encore assez de sorties de 5 km+ en endurance : il en faut au moins 3."})); return box; }
   const v=pts.map(p=>p.v); const mx=Math.ceil(Math.max.apply(null,v)+1);
-  box.append(spark(v,mx,"#2f6fdb"));
+  box.append(spark(v,mx,"var(--accent)"));
   const f=pts[0],l=pts[pts.length-1]; const dd=f.pace-l.pace;
   box.append(el("p",{class:"small",text:"Dernière : "+fmtPace(l.pace)+" à "+Math.round(l.hr)+" bpm · première : "+fmtPace(f.pace)+" à "+Math.round(f.hr)+" bpm"+(Math.abs(dd)>=3?(dd>0?" · "+Math.round(dd)+" s/km plus vite":" · "+Math.round(-dd)+" s/km plus lent"):"")}));
   return box;
@@ -175,7 +187,7 @@ function downloadICS(){
 
 function renderChips(){
   const box=$("#chips"); clear(box);
-  GOALS.forEach(g=>{ const d=daysUntil(g.date); box.append(el("div",{class:"chip",style:"border-left:3px solid "+g.color},g.label,el("b",{text:d>0?"J-"+d:(d===0?"Aujourd'hui":"Fait")}))); });
+  GOALS.forEach(g=>{ const d=daysUntil(g.date); box.append(el("div",{class:"chip",style:"--c:"+g.color},g.label,el("b",{text:d>0?"J-"+d:(d===0?"Aujourd'hui":"Fait")}))); });
   const s=streak(); box.append(el("div",{class:"chip"},"Série",el("b",{text:s+" j"})));
 }
 
@@ -184,7 +196,7 @@ let saveTimer=null;
 function saveDay(k,patch){
   DAYS[k]=Object.assign({},DAYS[k],patch);
   persist();
-  const s=$("#saved"); if(s){ s.textContent="Enregistré ✓"; clearTimeout(saveTimer); saveTimer=setTimeout(()=>{ const x=$("#saved"); if(x) x.textContent=""; },1500); }
+  const s=$("#saved"); if(s){ s.textContent=""; s.append(ico("check"),"Enregistré"); clearTimeout(saveTimer); saveTimer=setTimeout(()=>{ const x=$("#saved"); if(x) x.textContent=""; },1500); }
   renderChips();
 }
 function renderToday(){
@@ -192,30 +204,31 @@ function renderToday(){
   const p=PLAN[CUR]; const v=entry(CUR);
   const card=el("div",{class:"card"});
   card.append(el("div",{class:"navday"},
-    el("button",{class:"ghost icon","aria-label":"Jour précédent",onclick:()=>{ CUR=shift(CUR,-1); WEEK=mondayOf(CUR); renderToday(); }},"‹"),
+    el("button",{class:"ghost icon","aria-label":"Jour précédent",onclick:()=>{ CUR=shift(CUR,-1); WEEK=mondayOf(CUR); renderToday(); }},ico("prev")),
     el("b",{text:fmtDay(CUR,{weekday:"long",day:"numeric",month:"long"})}),
-    el("button",{class:"ghost icon","aria-label":"Jour suivant",onclick:()=>{ CUR=shift(CUR,1); WEEK=mondayOf(CUR); renderToday(); }},"›")
+    el("button",{class:"ghost icon","aria-label":"Jour suivant",onclick:()=>{ CUR=shift(CUR,1); WEEK=mondayOf(CUR); renderToday(); }},ico("next"))
   ));
   if(CUR!==isoLocal(new Date())) card.append(el("button",{class:"ghost",style:"margin-bottom:10px",onclick:()=>{ CUR=isoLocal(new Date()); if(CUR<FIRST)CUR=FIRST; if(CUR>LAST)CUR=LAST; WEEK=mondayOf(CUR); renderToday(); }},"Revenir à aujourd'hui"));
   if(p){
+    card.append(el("h3",{text:p.t}));
     card.append(el("span",{class:"badge",text:p.wk}));
-    if(EVENTS[CUR]) card.append(el("span",{class:"badge ev",text:"🏁 "+EVENTS[CUR]}));
-    card.append(el("h3",{text:p.t}), el("p",{class:"detail",text:xp(p.d)}));
+    if(EVENTS[CUR]) card.append(el("span",{class:"badge ev"},ico("flag"),EVENTS[CUR]));
+    card.append(el("p",{class:"detail",text:xp(p.d)}));
   } else card.append(el("p",{class:"small",text:"Pas de séance prévue ce jour-là."}));
   const sa=stravaOf(CUR);
   if(sa.length){
-    const sc=el("div",{class:"card"},el("b",{text:"Fait sur Strava ✓"}));
+    const sc=el("div",{class:"strava"},el("b",null,ico("check"),"Fait sur Strava"));
     const pk=planKm(CUR), rk=kmOf(CUR);
     if(pk&&rk){ const dd=rk-pk; sc.append(el("p",{class:"msg "+(Math.abs(dd)<=pk*0.15?"back-ok":"back-mid"),text:"Prévu ≈"+pk.toFixed(1)+" km · fait "+rk.toFixed(1)+" km ("+(dd>=0?"+":"")+dd.toFixed(1)+" km)"})); }
     sa.forEach(a=>{ const bits=[a.type]; if(a.km) bits.push(a.km.toFixed(2)+" km"); bits.push(fmtDur(a.time)); if(a.type==="Run"&&a.pace) bits.push(fmtPace(a.pace)); if(a.hr) bits.push(Math.round(a.hr)+" bpm");
       sc.append(el("p",{class:"detail",text:a.name+" · "+bits.join(" · ")})); });
     card.append(sc);
   }
-  const done=el("button",{class:"bigdone"+(isDone(CUR)?" on":""),onclick:()=>{ saveDay(CUR,{done:!isDone(CUR)}); renderToday(); }},isDone(CUR)?"✓ Séance faite":"Marquer comme faite");
+  const done=el("button",{class:"bigdone"+(isDone(CUR)?" on":""),onclick:()=>{ saveDay(CUR,{done:!isDone(CUR)}); renderToday(); }},isDone(CUR)?ico("check"):null,isDone(CUR)?"Séance faite":"Marquer comme faite");
   card.append(done);
   if(CUR===isoLocal(new Date()) && !isDone(CUR) && !isLight(p)){
     const fb=el("div",{class:"fallback",hidden:true},el("p",{class:"detail",text:"Pas de panique. Le but : ne pas casser la chaîne.\n10-15' de marche, mobilité hanches ou gainage. C'est validé."}),
-      el("button",{onclick:()=>{ saveDay(CUR,{done:true,minimum:true,note:(entry(CUR).note||"")+" [minimum du jour]"}); renderToday(); }},"Je fais le minimum ✓"));
+      el("button",{onclick:()=>{ saveDay(CUR,{done:true,minimum:true,note:(entry(CUR).note||"")+" [minimum du jour]"}); renderToday(); }},ico("check"),"Je fais le minimum"));
     card.append(el("button",{class:"ghost",style:"margin-top:8px;width:100%",onclick:()=>{ fb.hidden=!fb.hidden; }},"Pas le temps / fatigué"),fb);
   }
   if(CUR===isoLocal(new Date()) && !isDone(CUR) && new Date().getHours()>=18) card.append(el("p",{class:"msg back-mid",text:"Il est tard : une séance minimum vaut mieux que rien."}));
@@ -223,7 +236,7 @@ function renderToday(){
 
   // suivi du jour
   const f=el("div",{class:"card"});
-  const rpe=el("input",{type:"range",min:"1",max:"10",value:v.rpe||5});
+  const rpe=el("input",{type:"range",min:"1",max:"10",value:v.rpe||5,"aria-label":"Effort ressenti (RPE) de 1 à 10"});
   const rpeOut=el("span",{text:v.rpe?v.rpe+"/10":"—"});
   rpe.addEventListener("input",()=>{ rpeOut.textContent=rpe.value+"/10"; saveDay(CUR,{rpe:+rpe.value}); });
   f.append(el("div",{class:"field",style:"margin-top:0"},el("label",null,el("span",{text:"Effort (RPE)"}),rpeOut),rpe));
@@ -232,7 +245,7 @@ function renderToday(){
   FEELS.forEach(t=>{ const b=el("button",{type:"button",class:v.feel===t?"on":"",onclick:()=>{ saveDay(CUR,{feel:entry(CUR).feel===t?"":t}); renderToday(); }},t); feel.append(b); });
   f.append(el("div",{class:"field"},el("label",null,el("span",{text:"Sensations"})),feel));
 
-  const back=el("input",{type:"range",min:"0",max:"10",value:(v.back===0||v.back)?v.back:0});
+  const back=el("input",{type:"range",min:"0",max:"10",value:(v.back===0||v.back)?v.back:0,"aria-label":"Douleur au dos de 0 à 10"});
   const backOut=el("span",{text:(v.back===0||v.back)?v.back+"/10":"—"});
   const backMsg=el("div",{class:"msg"});
   function showBack(val){ const [t,c]=backLabel(val); backMsg.textContent=t; backMsg.className="msg "+c; }
@@ -240,9 +253,9 @@ function renderToday(){
   back.addEventListener("input",()=>{ backOut.textContent=back.value+"/10"; showBack(+back.value); saveDay(CUR,{back:+back.value}); });
   f.append(el("div",{class:"field"},el("label",null,el("span",{text:"Dos"}),backOut),back,backMsg));
 
-  const note=el("textarea",{placeholder:"Jambes, sommeil, météo, motivation…"}); note.value=v.note||"";
+  const note=el("textarea",{placeholder:"Jambes, sommeil, météo, motivation…","aria-label":"Notes du jour"}); note.value=v.note||"";
   note.addEventListener("input",()=>saveDay(CUR,{note:note.value}));
-  f.append(el("div",{class:"field"},el("label",null,el("span",{text:"Notes"})),note), el("div",{id:"saved",class:"saved"}));
+  f.append(el("div",{class:"field"},el("label",null,el("span",{text:"Notes"})),note), el("div",{id:"saved",class:"saved","aria-live":"polite"}));
   root.append(f);
 
   // semaine
@@ -259,9 +272,9 @@ function renderWeek(){
   const root=$("#v-week"); clear(root);
   const wi=WEEKS.findIndex(w=>w.start===WEEK); const w=WEEKS[wi];
   root.append(el("div",{class:"navday"},
-    el("button",{class:"ghost icon","aria-label":"Semaine précédente",onclick:()=>{ if(wi>0){ WEEK=WEEKS[wi-1].start; renderWeek(); } }},"‹"),
+    el("button",{class:"ghost icon","aria-label":"Semaine précédente",onclick:()=>{ if(wi>0){ WEEK=WEEKS[wi-1].start; renderWeek(); } }},ico("prev")),
     el("b",{text:w?fmtDay(w.start,{day:"numeric",month:"short"})+" → "+fmtDay(shift(w.start,6),{day:"numeric",month:"short"}):"—"}),
-    el("button",{class:"ghost icon","aria-label":"Semaine suivante",onclick:()=>{ if(wi<WEEKS.length-1){ WEEK=WEEKS[wi+1].start; renderWeek(); } }},"›")
+    el("button",{class:"ghost icon","aria-label":"Semaine suivante",onclick:()=>{ if(wi<WEEKS.length-1){ WEEK=WEEKS[wi+1].start; renderWeek(); } }},ico("next"))
   ));
   if(!w) return;
   const wc=weekCount(w.start);
@@ -275,8 +288,8 @@ function renderWeek(){
     const first=xp(d.d).split(". ")[0];
     const b=el("button",{class:"day"+(k===CUR?" cur":"")+(isDone(k)?" done":"")+(isLight(d)?" light":""),onclick:()=>{ CUR=k; show("today"); }},
       el("div",{class:"dt"},fmtDay(k,{weekday:"short"}),el("br"),fmtDay(k,{day:"numeric"})),
-      el("div",{class:"tt"},el("b",{text:(EVENTS[k]?"🏁 ":"")+d.t}),el("span",{text:first})),
-      el("div",{class:"ck",text:isDone(k)?"✓":""}));
+      el("div",{class:"tt"},el("b",null,EVENTS[k]?ico("flag"):null,d.t),el("span",{text:first})),
+      el("div",{class:"ck"},isDone(k)?ico("check"):null));
     root.append(b);
   });
 }
@@ -288,9 +301,9 @@ function spark(values,max,color){
   if(n<2){ return svg; }
   const pts=values.map((v,i)=>[P+i*(W-2*P)/(n-1), H-P-(v/max)*(H-2*P)]);
   const path=document.createElementNS("http://www.w3.org/2000/svg","polyline");
-  path.setAttribute("points",pts.map(p=>p.join(",")).join(" ")); path.setAttribute("fill","none"); path.setAttribute("stroke",color); path.setAttribute("stroke-width","2.5"); path.setAttribute("stroke-linejoin","round");
+  path.setAttribute("points",pts.map(p=>p.join(",")).join(" ")); path.setAttribute("fill","none"); path.style.stroke=color; path.setAttribute("stroke-width","2.5"); path.setAttribute("stroke-linejoin","round");
   svg.append(path);
-  pts.forEach(p=>{ const c=document.createElementNS("http://www.w3.org/2000/svg","circle"); c.setAttribute("cx",p[0]); c.setAttribute("cy",p[1]); c.setAttribute("r","3"); c.setAttribute("fill",color); svg.append(c); });
+  pts.forEach(p=>{ const c=document.createElementNS("http://www.w3.org/2000/svg","circle"); c.setAttribute("cx",p[0]); c.setAttribute("cy",p[1]); c.setAttribute("r","3"); c.style.fill=color; svg.append(c); });
   return svg;
 }
 function renderTrack(){
@@ -311,8 +324,8 @@ function renderTrack(){
   const rp=last.filter(k=>DAYS[k]&&DAYS[k].rpe), bk=last.filter(k=>DAYS[k]&&(DAYS[k].back===0||DAYS[k].back));
   root.append(el("h2",{text:"Tendances · 20 derniers jours"}),
     el("div",{class:"grid2"},
-      el("div",{class:"card"},el("div",{class:"small",text:"Effort (RPE)"}),spark(rp.map(k=>DAYS[k].rpe),10,"#2f6fdb")),
-      el("div",{class:"card"},el("div",{class:"small",text:"Dos (0 à 10)"}),spark(bk.map(k=>DAYS[k].back),10,"#d64545"))));
+      el("div",{class:"card"},el("div",{class:"small",text:"Effort (RPE)"}),spark(rp.map(k=>DAYS[k].rpe),10,"var(--accent)")),
+      el("div",{class:"card"},el("div",{class:"small",text:"Dos (0 à 10)"}),spark(bk.map(k=>DAYS[k].back),10,"var(--bad)"))));
   root.append(el("h2",{text:"Journal"}));
   const list=el("div",{class:"card"});
   if(!keys.length) list.append(el("p",{class:"small",text:"Rien d'enregistré pour l'instant. Coche ta première séance dans « Aujourd'hui »."}));
@@ -320,7 +333,7 @@ function renderTrack(){
     const v=DAYS[k]||{}, p=PLAN[k], sa=stravaOf(k);
     const bits=[]; sa.forEach(a=>bits.push("Strava : "+(a.km?a.km.toFixed(1)+" km":a.type))); if(v.rpe) bits.push("RPE "+v.rpe); if(v.feel) bits.push(v.feel); if(v.back===0||v.back) bits.push("dos "+v.back+"/10");
     list.append(el("div",{class:"log"},
-      el("b",{text:((v.done||sa.length)?"✓ ":"")+fmtDay(k,{weekday:"short",day:"numeric",month:"short"})+(p?" · "+p.t:"")}),
+      el("b",null,(v.done||sa.length)?ico("check"):null,fmtDay(k,{weekday:"short",day:"numeric",month:"short"})+(p?" · "+p.t:"")),
       bits.length?el("div",{class:"small",text:bits.join(" · ")}):null,
       v.note?el("div",{text:v.note}):null));
   });
@@ -384,7 +397,7 @@ function importData(e){
 function show(v){
   VIEW=v;
   document.querySelectorAll(".view").forEach(s=>{ s.hidden=(s.id!=="v-"+v); });
-  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+  document.querySelectorAll(".tabs button").forEach(b=>{ b.classList.toggle("on",b.dataset.view===v); b.setAttribute("aria-selected",b.dataset.view===v?"true":"false"); });
   ({today:renderToday,week:renderWeek,track:renderTrack,settings:renderSettings})[v]();
   window.scrollTo(0,0);
 }
