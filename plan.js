@@ -78,7 +78,7 @@ window.PLAN_DATA={
   },
   {
    "start": "2026-12-14",
-   "label": "Allègement en intensité (~32 km)",
+   "label": "Reprise confirmée (~36 km)",
    "days": [
     {
      "t": "Salle · cardio doux",
@@ -94,7 +94,7 @@ window.PLAN_DATA={
     },
     {
      "t": "Footing facile + jambes légères",
-     "d": "35' Z2 (RPE 4-5). Puis jambes légères : step-up, split squat tempo, pont fessier 1 jambe, tibial. Rien de lourd"
+     "d": "45' Z2 (RPE 4-5). Puis jambes légères : step-up, split squat tempo, pont fessier 1 jambe, tibial. Rien de lourd"
     },
     {
      "t": "Minimum du jour",
@@ -106,13 +106,13 @@ window.PLAN_DATA={
     },
     {
      "t": "Sortie longue",
-     "d": "1 h 15 Z2"
+     "d": "1 h 20 Z2"
     }
    ]
   },
   {
    "start": "2026-12-21",
-   "label": "Reprise · Noël (~32 km)",
+   "label": "Reprise · Noël (~36 km)",
    "days": [
     {
      "t": "Salle · cardio doux",
@@ -140,7 +140,7 @@ window.PLAN_DATA={
     },
     {
      "t": "Sortie longue",
-     "d": "1 h 10 Z2 dont 10' finales à {AM}"
+     "d": "1 h 15 Z2 dont 10' finales à {AM}"
     }
    ]
   },
