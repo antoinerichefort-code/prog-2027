@@ -1,16 +1,6 @@
 {
- "updated": "2026-12-12T13:26+00:00",
+ "updated": "2026-12-12T16:16+00:00",
  "activities": [
-  {
-   "id": 20577881709,
-   "date": "2026-10-13",
-   "type": "WeightTraining",
-   "name": "Afternoon Weight Training",
-   "km": 0.0,
-   "time": 2581,
-   "pace": 0,
-   "hr": 93.8
-  },
   {
    "id": 20578488251,
    "date": "2026-10-14",
