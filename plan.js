@@ -4,7 +4,6 @@ window.PLAN_DATA={
  "events": {
   "2027-02-06": "Double Pro · Toulouse",
   "2027-03-07": "10 km de Mérignac",
-  "2027-04-04": "Semi de Saint-Sébastien",
   "2027-05-08": "Backyard ultra"
  },
  "weeks": [
@@ -78,65 +77,65 @@ window.PLAN_DATA={
   },
   {
    "start": "2026-12-14",
-   "label": "Reprise confirmée (~36 km)",
+   "label": "HYROX · Remise en route (~46 km)",
    "days": [
     {
      "t": "Salle · cardio doux",
      "d": "30-40' au rameur ou au skierg, facile (RPE 4-5, tu peux parler). Option : 6 × 1' un peu plus vif, 1' facile entre. Pas de charge lourde."
     },
     {
-     "t": "Haut du corps R",
-     "d": "3 × 10 développé haltères, rowing 1 bras, 3 × 8 tractions, face pull, gainage"
+     "t": "Reprise · footing + technique",
+     "d": "40' Z2 à l'envie. Puis 15' de technique : 3 × (10 wall balls, 20 m de fentes, 10 cal row), sans chercher la vitesse. Le but est de relancer, pas de se tester."
     },
     {
-     "t": "Run progressif 45'",
-     "d": "30' Z2 puis 15' Z3 à {AM}"
+     "t": "Footing facile + lignes droites",
+     "d": "35' Z2 + 4 lignes droites de 80 m. Jambes piquées par le squat : on garde de la fraîcheur, pas de VMA aujourd'hui"
     },
     {
-     "t": "Footing facile + jambes légères",
-     "d": "45' Z2 (RPE 4-5). Puis jambes légères : step-up, split squat tempo, pont fessier 1 jambe, tibial. Rien de lourd"
+     "t": "VMA courte · retour de l'intensité",
+     "d": "15' Z2 · 2 × 6 × 30\"/30\" à {VMA} · 10' Z2. Puis 2 × 8 split squat léger, 2 × 5 Nordic. Avant de commencer : Sorensen ≥ 2', planche latérale ≥ 1' par côté"
     },
     {
-     "t": "Minimum du jour",
-     "d": "10-15' de marche, mobilité hanches ou gainage. Pas plus : le but est de ne pas casser la chaîne."
+     "t": "Footing facile",
+     "d": "40' Z2 + 4 lignes droites"
     },
     {
-     "t": "SD0 · capacité aérobie",
-     "d": "1000 m ski ou row · 30 lunges · 15 burpees · 3' repos, puis 500 m, puis 250 m (RPE 6)"
+     "t": "Compromis run avec ton pote · reprise 1",
+     "d": "15' d'échauffement : 10' de footing + mobilité + 3 lignes droites. Puis 10' de 30\"/30\" au skierg (30\" soutenu à RPE 7, 30\" off ; en duo, alternez : tu skies 30\" pendant qu'il récupère, puis on inverse). 3' de pause, puis 4 × 800 m à 4'10-4'15 (RPE 7) · récup 1'30 au trot. 10' de footing facile pour finir. Sans skierg : rameur ou bike"
     },
     {
      "t": "Sortie longue",
-     "d": "1 h 20 Z2"
+     "d": "1 h Z2"
     }
    ]
   },
   {
    "start": "2026-12-21",
-   "label": "Reprise · Noël (~36 km)",
+   "label": "HYROX · Charge 1 · Noël (~50 km)",
    "days": [
     {
-     "t": "Salle · cardio doux",
-     "d": "30-40' au rameur ou au skierg, facile (RPE 4-5, tu peux parler). Option : 6 × 1' un peu plus vif, 1' facile entre. Pas de charge lourde."
+     "t": "Ergos Z2 + tirage",
+     "d": "50' en alternant ski, row et bike (RPE 4-5, 10' par ergo). Puis 4 × 6 tractions lestées, 4 × 10 rowing 1 bras. Check dos : Sorensen ≥ 2', planche latérale ≥ 1' par côté, KB deadlift sans douleur. Si ça tire (≥ 3/10), pas de charge lourde aujourd'hui."
     },
     {
-     "t": "VMA + jambes A",
-     "d": "15' Z2 · 2 × 8 × 30\"/30\" à {VMA} · 10' Z2. Puis jambes A : back rack lunges lourd, KB deadlift 1 jambe, Nordic, E2MOM 12'"
+     "t": "VMA + jambes",
+     "d": "15' Z2 · 2 × 8 × 30\"/30\" à {VMA} · 10' Z2. Soir (reprise de force, RPE 6) : back rack lunges 3 × 8/8, KB deadlift 1 jambe 3 × 8, Nordic 3 × 5. Monte les charges de 5 à 10 % si la technique reste propre"
     },
     {
-     "t": "Haut du corps A",
-     "d": "4 × 8 développé incliné, rowing 1 bras, max tractions, EMOM 12'"
+     "t": "Spé HYROX · compromis + sled pull",
+     "d": "E5MOM × 6 : 400 m run à 4'05 · 15 m sled pull à poids de course −10 % · 12 wall balls 9 kg. Cible : sled pull propre et cadence stable entre le 1er et le 6e round"
     },
     {
-     "t": "Tempo (24 déc.)",
-     "d": "Le matin : 15' Z2 · 20' à {AM} · 10' Z2"
+     "t": "Seuil (24 déc.)",
+     "d": "Le matin : 15' Z2 · 4 × 5' à {AS} · récup 1'30 · 10' Z2. Le soir : mobilité 15'"
     },
     {
-     "t": "Minimum du jour",
-     "d": "10-15' de marche, mobilité hanches ou gainage. Pas plus : le but est de ne pas casser la chaîne."
+     "t": "Noël · footing + stations",
+     "d": "35' Z2 en douceur. Puis 3 tours : 20 m de fentes chargées, 10 burpee broad jumps, 100 m farmers. Technique, pas de chrono"
     },
     {
-     "t": "SD1 · E6MOM HYROX",
-     "d": "E6MOM × 5 : 600 m run · 15 cal row · 12 wall balls 9 kg · 9 burpees box jump (RPE 7)"
+     "t": "Compromis run avec ton pote · reprise 2",
+     "d": "Séance simple pour la semaine de Noël, juste un skierg et de la route. 15' d'échauffement. Puis 12' de 30\"/30\" au skierg (en duo, alternez). 3' de pause, puis 5 × 800 m à 4'08-4'12 (RPE 7) · récup 1'30 au trot. 10' de footing facile. Pas de sled ni de charge : ça reviendra le 2 janvier"
     },
     {
      "t": "Sortie longue",
@@ -146,129 +145,129 @@ window.PLAN_DATA={
   },
   {
    "start": "2026-12-28",
-   "label": "Nouvel An (~36 km)",
+   "label": "HYROX · Charge 2 · Nouvel An (~52 km)",
    "days": [
     {
-     "t": "Salle · cardio doux",
-     "d": "30-40' au rameur ou au skierg, facile (RPE 4-5, tu peux parler). Option : 6 × 1' un peu plus vif, 1' facile entre. Pas de charge lourde."
+     "t": "Ergos Z2 + haut du corps",
+     "d": "60' d'ergos en alternance (RPE 4-5). Puis 4 × 8 développé incliné, rowing 1 bras, face pull, gainage. Check dos : Sorensen ≥ 2', planche latérale ≥ 1' par côté, KB deadlift sans douleur. Si ça tire (≥ 3/10), pas de charge lourde aujourd'hui."
     },
     {
-     "t": "VMA + jambes B",
-     "d": "15' Z2 · 2 × 10 × 30\"/30\" à {VMA} · 10' Z2. Puis jambes B"
+     "t": "VMA + jambes",
+     "d": "15' Z2 · 2 × 10 × 30\"/30\" à {VMA} · 3' entre les séries · 10' Z2. Soir : back squat 5 × 5 à RPE 7, split squat bulgare 3 × 8, Nordic 3 × 6"
     },
     {
-     "t": "Haut du corps B",
-     "d": "5 × 5 strict press, 4 × 6 tractions lestées, face pull, 3 tours gainage"
+     "t": "Spé HYROX · sleds + wall balls",
+     "d": "E4MOM × 6 : 400 m run à 4'05 · 25 m sled push à poids de course · 15 wall balls. Cible : tenir 4'05 sur les 400 m jusqu'au dernier round"
     },
     {
      "t": "Seuil (31 déc.)",
-     "d": "Le matin : 15' Z2 · 6 × 4' ON / 1' OFF à {AS} · 10' Z2"
+     "d": "Le matin : 15' Z2 · 3 × 8' à {AS} · récup 2' · 10' Z2"
     },
     {
-     "t": "Minimum du jour",
-     "d": "10-15' de marche, mobilité hanches ou gainage. Pas plus : le but est de ne pas casser la chaîne."
+     "t": "Jour de l'an · footing + ergo",
+     "d": "35' Z2 tranquille, puis 20' d'ergo en Z1 (ski ou row). Rien de plus"
     },
     {
-     "t": "SD2 · benchmarks + sleds",
-     "d": "Tests ski/row 1000 m et max wall balls, puis 6 × (2' ON / 1' OFF) : sled push 200 kg + cal row"
+     "t": "SD2 · demi-simu 6 × 1 km",
+     "d": "15' Z2 puis 6 × (1 km à 4'05 + ta moitié de station en relais), stations dans l'ordre de course. Chrono par bloc, on fige les splits"
     },
     {
      "t": "Sortie longue",
-     "d": "1 h 15 Z2 dont 10' finales à {AM}"
+     "d": "1 h 15 Z2 dont 15' finales à {AM}"
     }
    ]
   },
   {
    "start": "2027-01-04",
-   "label": "Calage (~40 km)",
+   "label": "HYROX · Charge 3 (~50 km)",
    "days": [
     {
-     "t": "Haut du corps C",
-     "d": "4 × 8 dips, 4 × 10 rowing barre, 3 × 8 push press, AMRAP 10'"
+     "t": "Ergos Z2 + tirage",
+     "d": "60' d'ergos Z2. Puis 5 × 3 tractions lestées, 4 × 8 rowing barre, face pull. Check dos : Sorensen ≥ 2', planche latérale ≥ 1' par côté, KB deadlift sans douleur. Si ça tire (≥ 3/10), pas de charge lourde aujourd'hui."
     },
     {
-     "t": "VMA + jambes C",
-     "d": "15' Z2 · 2 × 6 × 40\"/20\" à {VMA} · 10' Z2. Puis jambes C : 5 × 5 back squat à RPE 7"
+     "t": "VMA + jambes",
+     "d": "15' Z2 · 2 × 6 × 40\"/20\" à {VMA} · 10' Z2. Soir : back squat 5 × 5 à RPE 7, KB deadlift 1 jambe 3 × 8, Nordic 3 × 8"
     },
     {
-     "t": "SD3 · demi-simu",
-     "d": "8 × (1 km à 4'00 + ta part de station), repos = durée du bloc"
+     "t": "Spé HYROX · sleds lourds",
+     "d": "10' Z2 · 6 × (50 m sled push à poids de course + 200 m run vif) · 3' d'ergo facile · 6 × (25 m sled pull + 500 m ski soutenu). Le sled pull est ton point faible : on y revient"
     },
     {
-     "t": "Footing",
-     "d": "40' Z2 + 4 lignes droites"
+     "t": "Seuil",
+     "d": "15' Z2 · 2 × 15' à {AS} · récup 3' · 10' Z2"
     },
     {
-     "t": "Minimum du jour",
-     "d": "10-15' de marche, mobilité hanches ou gainage. Pas plus : le but est de ne pas casser la chaîne."
+     "t": "Footing + wall balls",
+     "d": "35' Z2. Puis 5 × 20 wall balls, 1' de repos entre les séries (cadence, respiration)"
     },
     {
-     "t": "Test 5 km",
-     "d": "15' Z2 + lignes droites, puis 5 km à fond. Rentre le chrono dans « Mes références »"
+     "t": "SD3 · stations 5-8 + runs",
+     "d": "15' Z2, puis 4 × (1 km à 4'05 + ta moitié de station) : row 500 m, farmers 100 m, fentes 50 m, 50 wall balls. Récup = durée du bloc"
     },
     {
      "t": "Sortie longue",
-     "d": "1 h 15 Z2"
+     "d": "1 h 25 Z2 dont 10' finales à {AM}"
     }
    ]
   },
   {
    "start": "2027-01-11",
-   "label": "Build · S1 (~42 km)",
+   "label": "HYROX · Semaine allégée active (~36 km)",
    "days": [
     {
-     "t": "Salle · cardio doux",
-     "d": "30-40' au rameur ou au skierg, facile (RPE 4-5, tu peux parler). Option : 6 × 1' un peu plus vif, 1' facile entre. Pas de charge lourde."
+     "t": "Ergos Z2 + mobilité",
+     "d": "45' d'ergos très faciles, puis mobilité hanches et dos 15'. Check dos : Sorensen ≥ 2', planche latérale ≥ 1' par côté, KB deadlift sans douleur. Si ça tire (≥ 3/10), pas de charge lourde aujourd'hui."
     },
     {
-     "t": "VMA + jambes S1",
-     "d": "15' Z2 · 2 × 5 × 1'/1' à {VMA} · 3' entre les séries · 10' Z2. Puis jambes S1 (E6MOM × 4)"
+     "t": "VMA courte",
+     "d": "15' Z2 · 2 × 6 × 30\"/30\" à {VMA} · 10' Z2. Pas de jambes lourdes : 2 × 8 split squat léger"
     },
     {
-     "t": "Test 5RM back squat + haut du corps",
-     "d": "Montée par paliers, 3' entre les essais. Puis 4 × 6 développé couché, tractions lestées, face pull"
+     "t": "Spé HYROX légère",
+     "d": "E4MOM × 6 : 300 m run · 10 wall balls · 10 cal row à RPE 6. On garde la fraîcheur"
     },
     {
-     "t": "Seuil",
-     "d": "15' Z2 · 3 × 10' à {AS} · récup 2' · 10' Z2"
+     "t": "Test 5 km",
+     "d": "15' Z2 + lignes droites, puis 5 km à fond. Rentre le chrono dans « Mes références » : ça recale toutes tes allures pour les dernières semaines"
     },
     {
      "t": "Minimum du jour",
      "d": "10-15' de marche, mobilité hanches ou gainage. Pas plus : le but est de ne pas casser la chaîne."
     },
     {
-     "t": "Simu Double Pro à 90 %",
-     "d": "Stratégie réelle, gels, échauffement de course. Repère : ~58-59'"
+     "t": "Compromis run léger avec ton pote",
+     "d": "4 × (1 km à 4'15 + 15 wall balls) · récup = durée du bloc. RPE 6, on garde de la fraîcheur"
     },
     {
      "t": "Sortie longue",
-     "d": "1 h 15 Z2"
+     "d": "1 h Z2"
     }
    ]
   },
   {
    "start": "2027-01-18",
-   "label": "Build · S2 (~45 km)",
+   "label": "HYROX · Charge 4 · simu complète (~50 km)",
    "days": [
     {
-     "t": "Salle · cardio doux",
-     "d": "30-40' au rameur ou au skierg, facile (RPE 4-5, tu peux parler). Option : 6 × 1' un peu plus vif, 1' facile entre. Pas de charge lourde."
+     "t": "Ergos Z2 + tirage",
+     "d": "50' d'ergos Z2. Puis 4 × 6 tractions lestées, 4 × 10 rowing 1 bras. Check dos : Sorensen ≥ 2', planche latérale ≥ 1' par côté, KB deadlift sans douleur. Si ça tire (≥ 3/10), pas de charge lourde aujourd'hui."
     },
     {
-     "t": "VMA + jambes S2",
-     "d": "15' Z2 · 2 × 6 × 1'/1' à {VMA} · 10' Z2. Puis jambes S2"
+     "t": "VMA + jambes légères",
+     "d": "15' Z2 · 5 × 1000 m à {A10} · récup 1'45 · 10' Z2. Soir : back rack lunges 3 × 6/6 lourd, Nordic 3 × 6"
     },
     {
-     "t": "Haut du corps S2",
-     "d": "4 × 6 strict press, 4 × 8 rowing Pendlay, max dips, gainage"
+     "t": "SIMU DOUBLE PRO · 100 %",
+     "d": "Simulation complète avec ton partenaire : échauffement et stratégie de course, mêmes poids, gels. Objectif ≤ 58'. On fige tous les splits (8 runs, 8 stations, roxzone). Si ton partenaire n'est pas dispo mercredi, décale-la à dimanche"
     },
     {
-     "t": "Seuil",
-     "d": "15' Z2 · 3 × 12' à {AS} · récup 2' · 10' Z2"
+     "t": "Récup active",
+     "d": "30' Z2 très facile, puis 3 × 8 développé haltères, face pull, gainage léger. Jambes fraîches pour samedi"
     },
     {
-     "t": "Minimum du jour",
-     "d": "10-15' de marche, mobilité hanches ou gainage. Pas plus : le but est de ne pas casser la chaîne."
+     "t": "Footing facile",
+     "d": "25' Z2 + 4 lignes droites"
     },
     {
      "t": "Trail du Taillan · 10 km",
@@ -276,41 +275,41 @@ window.PLAN_DATA={
     },
     {
      "t": "Sortie longue",
-     "d": "1 h 15 Z2, sans finish"
+     "d": "1 h Z2, sans finish"
     }
    ]
   },
   {
    "start": "2027-01-25",
-   "label": "Build · S3 (~48 km)",
+   "label": "HYROX · Dernière charge (~44 km)",
    "days": [
     {
-     "t": "Salle · cardio doux",
-     "d": "30-40' au rameur ou au skierg, facile (RPE 4-5, tu peux parler). Option : 6 × 1' un peu plus vif, 1' facile entre. Pas de charge lourde."
+     "t": "Ergos Z2 + haut du corps léger",
+     "d": "45' d'ergos Z2. Puis 3 × 8 développé haltères, 3 × 8 tractions, gainage. Check dos : Sorensen ≥ 2', planche latérale ≥ 1' par côté, KB deadlift sans douleur. Si ça tire (≥ 3/10), pas de charge lourde aujourd'hui."
     },
     {
-     "t": "VMA + jambes S3",
-     "d": "15' Z2 · 7 × 1100 m (1000 m à {A10} + 100 m accéléré) · récup 1'45. Puis jambes S3"
+     "t": "VMA + jambes d'entretien",
+     "d": "15' Z2 · 2 × 8 × 30\"/30\" à {VMA} · 10' Z2. Soir : back squat 3 × 5 à RPE 7, KB deadlift 1 jambe 3 × 6. On entretient, on ne fatigue pas"
     },
     {
-     "t": "Haut du corps S3",
-     "d": "5 × 3 tractions lestées, 4 × 6 développé incliné, Y-T-W, AMRAP 10'"
+     "t": "Spé HYROX · compromis rapide",
+     "d": "10' Z2 · 4 × (1 km à 4'00 + 25 wall balls + 25 m sled push) · récup = durée du bloc. Dernier gros bloc de qualité"
     },
     {
      "t": "Seuil",
-     "d": "15' Z2 · 2 × 15' à {AS} · récup 3' · 10' Z2"
+     "d": "15' Z2 · 3 × 6' à {AS} · récup 2' · 10' Z2"
     },
     {
-     "t": "Minimum du jour",
-     "d": "10-15' de marche, mobilité hanches ou gainage. Pas plus : le but est de ne pas casser la chaîne."
+     "t": "Footing + station",
+     "d": "30' Z2, puis 3 × (400 m à 4'00 + 1 station courte en relais). Léger"
     },
     {
-     "t": "Stations 5 à 8",
-     "d": "Complètes, 1 km avant chaque, à 80-85 %. On fige les splits"
+     "t": "Rappel Double · 60 %",
+     "d": "Échauffement de course, 3 × (1 km à 4'05 + ta moitié de station), tout fluide. Dernier test matériel : chaussures, gels, tenue"
     },
     {
-     "t": "Sortie longue",
-     "d": "1 h 35 Z2 dont 10' finales à {AM}"
+     "t": "Sortie facile",
+     "d": "50' Z2, sans finish"
     }
    ]
   },
@@ -373,7 +372,7 @@ window.PLAN_DATA={
      "d": "Développé, tractions lestées, face pull, 3 tours de gainage"
     },
     {
-     "t": "Allure semi",
+     "t": "Seuil long",
      "d": "15' Z2 · 4 × 2 km à {AS} · récup 1'30 · 10' Z2"
     },
     {
@@ -407,7 +406,7 @@ window.PLAN_DATA={
      "d": "Push press, rowing lourd, dips, gainage"
     },
     {
-     "t": "Allure semi",
+     "t": "Seuil long",
      "d": "15' Z2 · 7 × 6' à {AS} · récup 1' · 10' Z2"
     },
     {
@@ -441,7 +440,7 @@ window.PLAN_DATA={
      "d": "Développé couché, tractions lestées, Y-T-W, gainage"
     },
     {
-     "t": "Allure semi",
+     "t": "Seuil long",
      "d": "15' Z2 · 5 × 9' à {AS} · récup 2' · 10' Z2"
     },
     {
@@ -480,7 +479,7 @@ window.PLAN_DATA={
     },
     {
      "t": "10 km de Mérignac Beutre",
-     "d": "Repère : ≤ 36' → objectif 1h23 validé"
+     "d": "Repère : ≤ 36'"
     }
    ]
   },
@@ -543,8 +542,8 @@ window.PLAN_DATA={
      "d": "Développé, tractions, rowing, gainage"
     },
     {
-     "t": "Allure semi · séance clé",
-     "d": "15' Z2 · 3 × 5 km à {AS} · récup 2' · 10' Z2. 15 km à l'allure de course : s'il passe, le semi passe"
+     "t": "Seuil long · séance clé",
+     "d": "15' Z2 · 3 × 5 km à {AS} · récup 2' · 10' Z2. 15 km au seuil : la séance clé du bloc"
     },
     {
      "t": "Sortie longue facile",
@@ -577,7 +576,7 @@ window.PLAN_DATA={
      "d": "Charges à -40 %, gainage"
     },
     {
-     "t": "Allure semi",
+     "t": "Seuil long",
      "d": "15' Z2 · 2 × 5 km à {AS} · récup 2' · 10' Z2"
     },
     {
@@ -588,7 +587,7 @@ window.PLAN_DATA={
   },
   {
    "start": "2027-03-29",
-   "label": "Semaine du semi (~35 km)",
+   "label": "Allègement (~35 km)",
    "days": [
     {
      "t": "Footing facile",
@@ -599,7 +598,7 @@ window.PLAN_DATA={
      "d": "Pas de jambes cette semaine"
     },
     {
-     "t": "Rappel allure semi",
+     "t": "Rappel seuil",
      "d": "15' Z2 · 4 × 1 km à {AS} · récup 1' · 10' Z2"
     },
     {
@@ -611,22 +610,22 @@ window.PLAN_DATA={
      "d": "10-15' de marche, mobilité hanches ou gainage. Pas plus : le but est de ne pas casser la chaîne."
     },
     {
-     "t": "Route vers Saint-Sébastien",
-     "d": "20' Z2 sur place + 3 lignes droites, mobilité, retrait du dossard"
+     "t": "Footing + lignes droites",
+     "d": "20' Z2 + 3 lignes droites, mobilité"
     },
     {
-     "t": "SEMI · objectif 1h23",
-     "d": "Départ 9h30, réveil vers 6h30. 5 premiers km à 3'58-4'00, puis 3'55. Accélère après le 15e si tu te sens bien"
+     "t": "Sortie longue",
+     "d": "1 h 15 Z2"
     }
    ]
   },
   {
    "start": "2027-04-05",
-   "label": "Récup après semi (~30 km)",
+   "label": "Récup (~30 km)",
    "days": [
     {
-     "t": "Off",
-     "d": "Récupération complète"
+     "t": "Minimum du jour",
+     "d": "10-15' de marche, mobilité hanches ou gainage. Pas plus : le but est de ne pas casser la chaîne."
     },
     {
      "t": "Minimum du jour",

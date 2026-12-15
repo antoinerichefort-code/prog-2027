@@ -1,7 +1,7 @@
 {
   "name": "Prog 2027",
   "short_name": "Prog 2027",
-  "description": "Double Pro, semi et backyard : ma séance du jour et mon suivi",
+  "description": "Double Pro, 10 km et backyard : ma séance du jour et mon suivi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

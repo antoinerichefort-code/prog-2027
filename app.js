@@ -5,7 +5,7 @@
 const ZONES=[
   {k:"EF",name:"Z2 · Endurance",a:-5,b:10},
   {k:"AM",name:"Z3 · Allure marathon",a:-5,b:5},
-  {k:"AS",name:"Z4 · Seuil / allure semi",a:-5,b:5},
+  {k:"AS",name:"Z4 · Seuil",a:-5,b:5},
   {k:"A10",name:"Z5 · Allure 10 km",a:-3,b:2},
   {k:"VMA",name:"Z5+ · VMA",a:-5,b:5}
 ];
@@ -14,8 +14,7 @@ const DEF={t5:"",t10:"",sv1:158,sv2:170,rm5:"",pds:80,over:{}};
 const FEELS=["Très lourd","Lourd","Normal","Bien","Excellent"];
 const GOALS=[
   {label:"Double Pro",date:"2027-02-06",color:"#C2410C"},
-  {label:"Semi St-Sébastien",date:"2027-04-04",color:"#B4586B"},
-  {label:"Backyard",date:"2027-05-08",color:"#4F8A62"}
+    {label:"Backyard",date:"2027-05-08",color:"#4F8A62"}
 ];
 
 // ---------- stockage ----------
@@ -158,7 +157,7 @@ function ehCard(){
 }
 function goalsCard(){
   const box=el("div",{class:"card"},el("b",{text:"Mes objectifs"}));
-  const info={"Double Pro":"Objectif 56' · jouer sur la régularité des stations","Semi St-Sébastien":"1h23 = environ 3'56/km","Backyard":"6,7 km par heure · allure facile, tenir le plus de tours"};
+  const info={"Double Pro":"Objectif 56' · jouer sur la régularité des stations","Backyard":"6,7 km par heure · allure facile, tenir le plus de tours"};
   const total=daysUntil(LAST)+ (Math.round((utcDate(isoLocal(new Date())).getTime()-utcDate(FIRST).getTime())/86400000));
   GOALS.forEach(g=>{
     const d=daysUntil(g.date); const pct=Math.max(0,Math.min(100,Math.round((1-d/Math.max(1,Math.round((utcDate(g.date)-utcDate(FIRST))/86400000)))*100)));
@@ -372,7 +371,7 @@ function renderZones(){
   ZONES.forEach(z=>{ t.append(el("tr",null,el("td",{text:z.name}),el("td",{style:"text-align:right;font-weight:700",text:fmt(c[z.k]+z.a)+"-"+fmt(c[z.k]+z.b)+"/km"}))); });
   box.append(t);
   const rm=parseFloat(S.rm5);
-  box.append(el("p",{class:"small",style:"margin-top:8px",text:rm?"1RM estimé : "+Math.round(rm/0.87)+" kg (5RM ÷ 0,87).":"Sans test, les allures viennent de la base du plan (semi ~3'55)."}));
+  box.append(el("p",{class:"small",style:"margin-top:8px",text:rm?"1RM estimé : "+Math.round(rm/0.87)+" kg (5RM ÷ 0,87).":"Sans test, les allures viennent de la base du plan (seuil ~3'55)."}));
 }
 function exportData(){
   const blob=new Blob([JSON.stringify({version:1,refs:S,days:DAYS},null,1)],{type:"application/json"});
