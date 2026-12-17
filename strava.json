@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T09:53+00:00",
+ "updated": "2026-12-17T12:57+00:00",
  "activities": [
   {
    "id": 20643553410,
@@ -360,6 +360,16 @@
    "time": 2714,
    "pace": 387,
    "hr": 148.1
+  },
+  {
+   "id": 21375617556,
+   "date": "2026-12-17",
+   "type": "WeightTraining",
+   "name": "Entraînement aux poids le matin",
+   "km": 0.0,
+   "time": 4485,
+   "pace": 0,
+   "hr": 127.6
   }
  ]
 }
