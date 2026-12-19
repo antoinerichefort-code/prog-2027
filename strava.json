@@ -1,26 +1,6 @@
 {
- "updated": "2026-12-19T06:54+00:00",
+ "updated": "2026-12-19T09:43+00:00",
  "activities": [
-  {
-   "id": 20657702500,
-   "date": "2026-10-20",
-   "type": "Run",
-   "name": "Course à pied le matin",
-   "km": 7.44,
-   "time": 2042,
-   "pace": 274,
-   "hr": 166.4
-  },
-  {
-   "id": 20657860372,
-   "date": "2026-10-20",
-   "type": "Workout",
-   "name": "Entraînement le midi",
-   "km": 0.0,
-   "time": 819,
-   "pace": 0,
-   "hr": 163.8
-  },
   {
    "id": 20675284609,
    "date": "2026-10-21",
@@ -360,6 +340,16 @@
    "time": 4485,
    "pace": 0,
    "hr": 127.6
+  },
+  {
+   "id": 21395637233,
+   "date": "2026-12-19",
+   "type": "Workout",
+   "name": "Entraînement le matin",
+   "km": 0.0,
+   "time": 3458,
+   "pace": 0,
+   "hr": 163.8
   }
  ]
 }
