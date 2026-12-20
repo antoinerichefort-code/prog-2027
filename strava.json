@@ -1,16 +1,6 @@
 {
- "updated": "2026-12-20T12:54+00:00",
+ "updated": "2026-12-20T15:43+00:00",
  "activities": [
-  {
-   "id": 20675284609,
-   "date": "2026-10-21",
-   "type": "Workout",
-   "name": "Entraînement dans l'après-midi",
-   "km": 0.0,
-   "time": 2821,
-   "pace": 0,
-   "hr": 156.9
-  },
   {
    "id": 20687921528,
    "date": "2026-10-22",
