@@ -1,16 +1,6 @@
 {
- "updated": "2026-12-28T07:32+00:00",
+ "updated": "2026-12-28T10:06+00:00",
  "activities": [
-  {
-   "id": 20776243816,
-   "date": "2026-10-29",
-   "type": "WeightTraining",
-   "name": "Entraînement aux poids le matin",
-   "km": 0.0,
-   "time": 4752,
-   "pace": 0,
-   "hr": 87.7
-  },
   {
    "id": 20783966239,
    "date": "2026-10-29",
